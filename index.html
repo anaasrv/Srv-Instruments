@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SRV' Instruments</title>
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+
+    <!-- Google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Link (Bootstrap) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+
+    <!-- Link para Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- Link CSS (Próprio) -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- JavaScript Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm" crossorigin="anonymous"
+        defer></script>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <!-- barra de navegação -->
+    <nav class="navbar navbar-expand-lg destaque py-4 px-2" id="navbar">
+        <div class="container">
+            <!-- marca ou logo -->
+            <a class="navbar-brand" href="#">
+                <img src="img/logo.png" alt="SRV' Instruments" height="100">
+                <!-- Caso não tenha o arquivo de logo, use o texto abaixo -->
+                <!-- SRV' Instruments -->
+            </a>
+
+            <!-- itens da barra de navegação -->
+            <div id="navbar-items">
+                <div></div> <!-- Espaço vazio, usado para fazer a divisão do layout -->
+
+                <!-- formulário de Busca -->
+                <form class="d-flex" id="search-form">
+                    <i class="bi bi-search primary-color"></i> <!-- ícone de pesquisa -->
+                    <input class="form-control me-2" type="search" placeholder="Busque o seu instrumento..."
+                        aria-label="Search">
+                    <button class="btn secondary-bg-color" type="submit">Pesquisar</button>
+                </form>
+
+                <!-- Ícones da barra de navegação -->
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-person"></i> <!-- link para perfil do usuário -->
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-heart"></i> <!-- link para favoritos -->
+                        </a>
+                        <span class="qty-info">5</span> <!-- Quantidade de itens (ex: favoritos) -->
+                    </li>
+                    <li class="nav-item" id="bag-item">
+                        <a class="nav-link" href="#">
+                            <i class="bi bi-bag"></i> <!-- link para carrinho -->
+                            <b>R$ 890,00</b> <!-- Valor total do carrinho -->
+                        </a>
+                        <span class="qty-info">3</span> <!-- Quantidade de itens no carrinho -->
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Barra de Navegação Inferior -->
+    <nav class="navbar navbar-expand-lg secondary-bg-color p-2" id="bottom-navbar-container">
+        <div class="container">
+            <!-- Botão para mostrar/esconder o menu -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#bottom-navbar"
+                aria-controls="bottom-navbar" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list"></i> <!-- Ícone de lista (para menu mobile) -->
+            </button>
+
+            <!-- Itens do menu de navegação inferior -->
+            <div class="collapse navbar-collapse" id="bottom-navbar">
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    <li class="nav-item sobre">
+                        <a class="nav-link" href="#">Home</a>
+                    </li>
+                    <li class="nav-item sobre">
+                        <a class="nav-link" href="#">Instrumentos</a>
+                    </li>
+                    <li class="nav-item sobre">
+                        <a class="nav-link" href="#">Coleções Disney</a>
+                    </li>
+                    <li class="nav-item sobre">
+                        <a class="nav-link" href="#">Promoções</a>
+                    </li>
+                    <li class="nav-item sobre">
+                        <a class="nav-link" href="#">Blog</a>
+                    </li>
+                    <li class="nav-item sobre">
+                        <a class="nav-link" href="#">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ------------------------------------------------------ -->
+
+    <!-- BANNERS (Carrossel com 4 slides) -->
+    <div class="container" id="banners-container">
+        <div id="slider" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <!-- Primeiro slide: Rapunzel / Ukulele -->
+                <div class="carousel-item active">
+                    <img src="img/banner_ukulele_rapunzel_sem_texto.png" class="d-block w-100 img-fluid" alt="Ukulele Rapunzel">
+                    <div class="carousel-caption destaque">
+                        <h5>Ukulele Rapunzel</h5>
+                        <p>Deixe a sua música flutuar como lanternas no céu.</p>
+                    </div>
+                </div>
+                <!-- Segundo slide: A Bela e a Fera / Violino -->
+                <div class="carousel-item">
+                    <img src="img/baner-bela-fera.png" class="d-block w-100 img-fluid" alt="Violino Bela e a Fera">
+                    <div class="carousel-caption destaque">
+                        <h5>Violino — Bela e a Fera</h5>
+                        <p>Uma história encantada em cada nota.</p>
+                    </div>
+                </div>
+                <!-- Terceiro slide: Moana / Guitarra Havaiana -->
+                <div class="carousel-item">
+                    <img src="img/baner-moana.png" class="d-block w-100 img-fluid" alt="Guitarra Moana">
+                    <div class="carousel-caption destaque">
+                        <h5>Coleção Moana</h5>
+                        <p>O oceano chama — responda com música.</p>
+                    </div>
+                </div>
+                <!-- Quarto slide: Coco / Guitarra Mexicana -->
+                <div class="carousel-item">
+                    <img src="img/baner.guitarracoco.png" class="d-block w-100 img-fluid" alt="Guitarra Coco">
+                    <div class="carousel-caption destaque">
+                        <h5>Guitarra Especial — Coco</h5>
+                        <p>Honre a sua família com cada acorde.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Botões de controle para navegar entre slides -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#slider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Anterior</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#slider" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Próximo</span>
+            </button>
+        </div>
+
+        <!-- MINI BANNERS -->
+        <div class="container" id="mini-banners">
+            <!-- Linha de mini banners -->
+            <div class="row justify-content-around">
+                <!-- Mini banner 1: Novas Coleções -->
+                <div class="col-12 dark-bg-color" id="mini-banner-1">
+                    <h2>Nova Coleção</h2>
+                    <img src="img/saxophone.png" alt="saxophone mickey">
+                    <a href="#">Compre Agora</a>
+                </div>
+                <!-- Mini banner 2: Promoções -->
+                <div class="col-12 secondary-bg-color" id="mini-banner-2">
+                    <h2>Promoções</h2>
+                    <img src="img/trompete.png" alt="trompete Tiana">
+                    <a href="#">Compre Agora</a>
+                </div>
+                <!-- Mini banner 3: Edição Limitada -->
+                <div class="col-12 light-bg-color" id="mini-banner-3">
+                    <h2 class="text-dark">Edição Limitada</h2>
+                    <a href="#">Compre Agora</a>
+                    <img src="img/clarinete.png" alt="Edição Limitada">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ------------------------------------------------------ -->
+    <!-- BEST SELLERS -->
+
+    <div class="container" id="best-sellers">
+        <!-- Título da seção -->
+        <h2 class="title primary-color">Mais Vendidos</h2>
+
+        <!-- linha com os produtos best sellers -->
+        <div class="row">
+            <!-- Produto 1: Ukulele Rapunzel -->
+            <div class="col-12 col-md-3">
+                <div class="card destaque">
+                    <img src="img/trombone-hercules.png" class="card-img img-fluid"  alt="Ukulele Rapunzel">
+                    <div class="card-body">
+                        <p class="card-category secondary-color">Hércules</p>
+                        <h5 class="card-title secondary-color">Trombone do Hércules</h5>
+                        <p class="card-text primary-color">
+                            <span class="original-price">R$ 1399,97</span>
+                            <span class="discount-price">R$ 1149,97</span>
+                        </p>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Produto 2: Violino Bela e a Fera -->
+            <div class="col-12 col-md-3">
+                <div class="card primary-bg-color">
+                    <img src="img/ukulele-rapunzel.png" class="card-img img-fluid" style="height: 500x; width: 100;" alt="Violino Bela e a Fera">
+                    <div class="card-body">
+                        <p class="card-category secondary-color">Enrolados</p>
+                        <h5 class="card-title secondary-color">Ukulele Rapunzel</h5>
+                        <p class="card-text primary-color">
+                            <span class="original-price">R$ 1.299,97</span>
+                            <span class="discount-price">R$ 999,97</span>
+                        </p>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Produto 3: Guitarra Coco -->
+            <div class="col-12 col-md-3">
+                <div class="card destaque">
+                    <img src="img/guitarra-coco.png" class="card-img img-fluid" style="height: 600x; width: 100;" alt="Guitarra Coco">
+                    <div class="card-body">
+                        <p class="card-category secondary-color">Coco</p>
+                        <h5 class="card-title secondary-color">Guitarra Miguel</h5>
+                        <p class="card-text primary-color">
+                            <span class="original-price">R$ 1.599,97</span>
+                            <span class="discount-price">R$ 1.249,97</span>
+                        </p>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Produto 4: Tambor Moana -->
+            <div class="col-12 col-md-3">
+                <div class="card primary-bg-color">
+                    <img src="img/violoncelo-rapunzel.png" class="card-img img-fluid"  alt="Tambor Moana">
+                    <div class="card-body">
+                        <p class="card-category secondary-color">Enrolados</p>
+                        <h5 class="card-title secondary-color">Violoncelo Rapunzel</h5>
+                        <p class="card-text primary-color">
+                            <span class="original-price">R$ 1499,97</span>
+                            <span class="discount-price">R$ 1379,97</span>
+                        </p>
+                        <a href="#" class="btn btn-primary">Comprar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ---------------------------------------------------------------- -->
+    <!-- BANNER DESTAQUE -->
+
+    <div class="container-fluid" id="bottom-banner">
+        <div class="row">
+            <!-- Coluna para texto -->
+            <div class="col-12 col-md-8">
+                <p class="primary-color offer-subtitle">Desconto de até 60%</p>
+                <h2 class="light-color">Flauta — A Pequena Sereia</h2>
+                <p class="secondary-color">Presenteie quem você ama com a magia do mar em forma de música</p>
+                <a href="#" class="btn btn-primary">Comprar agora</a>
+            </div>
+            <!-- Coluna para imagem -->
+            <div class="col-12 col-md-4">
+                <img src="img/flauta-pequena-sereia.png" alt="Guitarra Malevola">
+            </div>
+        </div>
+    </div>
+
+    <!-- ----------------------------------------------- -->
+    <!-- NOVIDADES (New Products) -->
+
+    <div class="container" id="new-products">
+        <!-- Título da seção -->
+        <h2 class="title primary-color">Novidades</h2>
+
+        <!-- Linha com conteúdo da seção -->
+        <div class="row">
+            <!-- Coluna para o banner de Novidades (apenas em telas maiores) -->
+            <div class="col-12 col-md-3 d-none d-md-flex" id="new-products-banner">
+                <p class="secondary-color">Os melhores</p>
+                <h3>Instrumentos</h3>
+                <p class="primary-color">com arte Disney exclusiva</p>
+            </div>
+            <!-- Coluna principal para os produtos -->
+            <div class="col-12 col-md-9">
+                <div class="row">
+                    <!-- Produto 1: Piano Cinderela -->
+                    <div class="col-12 col-md-4">
+                        <div class="card primary-bg-color">
+                            <img src="img/piano-cinderela.png" class="card-img img-fluid" style="width: 200px;" alt="Piano Cinderela">
+                            <div class="card-body">
+                                <p class="card-category secondary-color">Cinderela</p>
+                                <h5 class="card-title secondary-color">Piano Cinderela</h5>
+                                <p class="card-text primary-color">R$ 2.499,97</p>
+                                <a href="#" class="btn btn-primary">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Produto 2: Violão Pocahontas -->
+                    <div class="col-12 col-md-4">
+                        <div class="card primary-bg-color">
+                            <img src="img/violao-pocahontas.png" class="card-img img-fluid" style="width: 200px;" alt="Violão Pocahontas">
+                            <div class="card-body">
+                                <p class="card-category secondary-color">Pocahontas</p>
+                                <h5 class="card-title secondary-color">Violão Pocahontas</h5>
+                                <p class="card-text primary-color">R$ 899,97</p>
+                                <a href="#" class="btn btn-primary">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Produto 3: Bateria Simba -->
+                    <div class="col-12 col-md-4">
+                        <div class="card primary-bg-color">
+                            <img src="img/bateria-simba.png" class="card-img img-fluid" style="width: 200px;" alt="Bateria Rei Leão">
+                            <div class="card-body">
+                                <p class="card-category secondary-color">O Rei Leão</p>
+                                <h5 class="card-title secondary-color">Bateria Simba</h5>
+                                <p class="card-text primary-color">R$ 3.199,97</p>
+                                <a href="#" class="btn btn-primary">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Produto 4: Harpa Frozen -->
+                    <div class="col-12 col-md-4">
+                        <div class="card primary-bg-color">
+                            <img src="img/harpa-frozen.png" class="card-img-top img-fluid" alt="Harpa Frozen">
+                            <div class="card-body">
+                                <p class="card-category secondary-color">Frozen</p>
+                                <h5 class="card-title secondary-color">Harpa Elsa</h5>
+                                <p class="card-text primary-color">R$ 1.799,97</p>
+                                <a href="#" class="btn btn-primary">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Produto 5: Cajón Vaiana -->
+                    <div class="col-12 col-md-4">
+                        <div class="card primary-bg-color">
+                            <img src="img/cajon-havaiana.png" class="card-img img-fluid" style="width: 150px;" alt="Cajón Moana">
+                            <div class="card-body">
+                                <p class="card-category secondary-color">Moana</p>
+                                <h5 class="card-title secondary-color">Cajón Havaiana</h5>
+                                <p class="card-text primary-color">R$ 649,97</p>
+                                <a href="#" class="btn btn-primary">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Produto 6: Teclado Aladdin -->
+                    <div class="col-12 col-md-4">
+                        <div class="card primary-bg-color">
+                            <img src="img/teclado-aladdin.png" class="card-img img-fluid" style="width: 250px;" alt="Teclado Aladdin">
+                            <div class="card-body">
+                                <p class="card-category secondary-color">Aladdin</p>
+                                <h5 class="card-title secondary-color">Teclado Jasmine</h5>
+                                <p class="card-text primary-color">R$ 1.199,97</p>
+                                <a href="#" class="btn btn-primary">Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ------------------------------------------------------------------------------------- -->
+    <!-- GALLERY -->
+
+    <div class="container-fluid" id="gallery">
+        <div class="row">
+            <div class="col-6 col-md-2 image-container"  id="insta1"></div>
+            <div class="col-6 col-md-2 image-container" id="insta2"></div>
+            <div class="col-6 col-md-2 image-container" id="insta3"></div>
+            <div class="col-6 col-md-2 image-container" id="insta4"></div>
+            <div class="col-6 col-md-2 image-container" id="insta5"></div>
+            <div class="col-6 col-md-2 image-container" id="insta6"></div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+        <div class="container-fluid" id="footer-links-container">
+            <div class="row">
+                <!-- Coluna para links de páginas -->
+                <div class="col-12 col-md-4 footer-column">
+                    <h3>Páginas</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="secondary-color">Home</a></li>
+                        <li class="mb-2"><a href="#" class="secondary-color">Instrumentos</a></li>
+                        <li class="mb-2"><a href="#" class="secondary-color">Coleções Disney</a></li>
+                        <li class="mb-2"><a href="#" class="secondary-color">Promoções</a></li>
+                        <li class="mb-2"><a href="#" class="secondary-color">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4 footer-column" id="footer-center">
+                    <h3>SRV' Instruments</h3>
+                    <p class="secondary-color">Alguma dúvida? Fale conosco</p>
+                    <p class="store-phone"><i class="bi bi-telephone"></i> (11) 99999-9999</p>
+                </div>
+                <div class="col-12 col-md-4 footer-column">
+                    <h3>Informações</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" class="secondary-color">Política de Privacidade</a></li>
+                        <li class="mb-2"><a href="#" class="secondary-color">Política de Entregas</a></li>
+                        <li class="mb-2"><a href="#" class="secondary-color">Rastreie seu pedido</a></li>
+                        <li class="mb-2"><a href="#" class="secondary-color">Personalização</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção para a newsletter -->
+        <div class="container-fluid" id="newsletter-container">
+            <div class="col-12">
+                <div class="row">
+                    <p class="secondary-color">Se inscreva na nossa Newsletter:</p>
+                    <form class="d-flex" id="news-form">
+                        <i class="bi bi-envelope primary-color"></i>
+                        <input class="form-control me-2" placeholder="Insira seu e-mail">
+                        <button class="btn secondary-bg-color" type="submit">Enviar</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Ícones de redes sociais -->
+            <div class="col-12" id="social-container">
+                <i class="bi bi-facebook"></i>
+                <i class="bi bi-instagram"></i>
+                <i class="bi bi-youtube"></i>
+                <i class="bi bi-tiktok"></i>
+            </div>
+        </div>
+
+        <!-- Texto de direitos autorais -->
+        <div class="container" id="copy-container">
+            <p>Alguns direitos reservados @2024 <span class="primary-color">SRV' Instruments</span> — Instrumentos
+                personalizados com magia Disney</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

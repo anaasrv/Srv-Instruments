@@ -1,0 +1,1164 @@
+/* =============================================
+   VARIÁVEIS — PALETA OFICIAL DISNEY × CINDERELA
+   ============================================= */
+:root {
+    --disney-navy: #0A1628;
+    --disney-deep: #0D1E3D;
+    --disney-blue: #003087;
+    --cin-dress: #5B9BD5;
+    --cin-dress-lt: #A8CCEA;
+    --cin-gold: #FFCA28;
+    --cin-gold-deep: #F59E0B;
+    --cin-pumpkin: #FF8F00;
+    --cin-lavender: #CE93D8;
+    --cin-silver: #C0C8D8;
+    --cin-white: #F0F8FF;
+    --cin-red: #E53935;
+}
+
+/* =============================================
+   ANIMAÇÕES GLOBAIS
+   ============================================= */
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 5px var(--cin-gold), 0 0 10px var(--cin-gold); }
+    50% { text-shadow: 0 0 20px var(--cin-gold), 0 0 30px var(--cin-gold-deep); }
+}
+
+@keyframes floatParticles {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+@keyframes borderGlow {
+    0%, 100% { border-color: rgba(255, 202, 40, 0.3); box-shadow: 0 0 5px rgba(255, 202, 40, 0.3); }
+    50% { border-color: rgba(255, 202, 40, 0.8); box-shadow: 0 0 20px rgba(255, 202, 40, 0.6); }
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+* {
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: var(--disney-navy);
+    color: var(--cin-white);
+    background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(91, 155, 213, .10) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 85%, rgba(0, 48, 135, .15) 0%, transparent 55%);
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Partículas mágicas flutuantes */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 202, 40, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 85% 70%, rgba(91, 155, 213, 0.06) 1px, transparent 1px);
+    background-size: 50px 50px, 35px 35px;
+    animation: floatParticles 60s linear infinite;
+    z-index: 0;
+}
+
+/* =============================================
+   CLASSES UTILITÁRIAS
+   ============================================= */
+.primary-bg-color {
+    background-color: var(--disney-deep);
+}
+
+.destaque {
+    background-color: var(--disney-navy);
+}
+
+.secondary-bg-color {
+    background-color: var(--disney-blue);
+}
+
+.light-bg-color {
+    background-color: #EAF3FB;
+}
+
+.dark-bg-color {
+    background-color: #060D1A;
+}
+
+.primary-color {
+    color: var(--cin-gold);
+}
+
+.secondary-color {
+    color: var(--cin-white);
+}
+
+.light-color {
+    color: var(--cin-white);
+}
+
+/* =============================================
+   TIPOGRAFIA
+   ============================================= */
+h1, h2, h3, h4, h5 {
+    font-family: 'Cinzel', serif;
+}
+
+/* Efeito de brilho em títulos */
+.title {
+    text-transform: uppercase;
+    font-weight: 900;
+    font-size: 2.5em;
+    margin-bottom: .5em;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, var(--cin-gold), var(--cin-dress-lt), var(--cin-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: glowPulse 3s ease-in-out infinite;
+    position: relative;
+}
+
+.title::after {
+    content: '✨';
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0.6;
+    right: -30px;
+    top: -10px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@media(min-width: 768px) {
+    .title {
+        text-align: left;
+    }
+}
+
+/* =============================================
+   NAVBAR PRINCIPAL
+   ============================================= */
+#navbar {
+    background: linear-gradient(135deg,
+            #060D1A 0%,
+            var(--disney-blue) 50%,
+            #04236B 100%);
+    border-bottom: 2px solid rgba(255, 202, 40, .35);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, .6);
+    position: relative;
+    z-index: 1000;
+}
+
+#navbar .navbar-nav {
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+#navbar .navbar-nav li {
+    margin-left: 1em;
+}
+
+#navbar a,
+#navbar button {
+    color: var(--cin-white);
+}
+
+#navbar li {
+    position: relative;
+}
+
+#navbar i {
+    font-size: 20px;
+    transition: all .3s;
+}
+
+#navbar i:hover {
+    color: var(--cin-gold);
+    text-shadow: 0 0 12px rgba(255, 202, 40, .7);
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* badge quantidade */
+#navbar span {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cin-pumpkin), var(--cin-red));
+    text-align: center;
+    font-size: .65rem;
+    line-height: 20px;
+    font-weight: 700;
+    box-shadow: 0 0 8px rgba(255, 69, 0, .6);
+    animation: borderGlow 2s ease-in-out infinite;
+}
+
+#bag-item span {
+    left: 20px;
+}
+
+.navbar-brand {
+    font-weight: 900;
+    width: 100%;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    color: var(--cin-gold) !important;
+    letter-spacing: 3px;
+    transition: all .3s;
+}
+
+.navbar-brand:hover {
+    text-shadow: 0 0 20px var(--cin-gold), 0 0 40px rgba(255, 202, 40, .8);
+    transform: scale(1.02);
+}
+
+@media(min-width: 768px) {
+    .navbar-brand {
+        text-align: left;
+    }
+}
+
+/* hover links "sobre" */
+.sobre a {
+    position: relative;
+}
+
+.sobre a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cin-gold), var(--cin-dress-lt));
+    transition: width .3s ease;
+}
+
+.sobre a:hover::after {
+    width: 100%;
+}
+
+.sobre a:hover {
+    color: var(--cin-gold) !important;
+    text-shadow: 0 0 6px rgba(255, 202, 40, .5);
+}
+
+/* barra inferior */
+#bottom-navbar-container {
+    background: linear-gradient(90deg, #03206A 0%, var(--disney-blue) 50%, #03206A 100%) !important;
+    border-top: 1px solid rgba(255, 202, 40, .25);
+    border-bottom: 1px solid rgba(255, 202, 40, .25);
+    position: relative;
+    z-index: 999;
+}
+
+#bottom-navbar-container .container {
+    justify-content: flex-end;
+}
+
+#bottom-navbar-container a {
+    color: var(--cin-white) !important;
+    font-weight: 600;
+    letter-spacing: .5px;
+    transition: all .3s;
+}
+
+#bottom-navbar-container a:hover {
+    color: var(--cin-gold) !important;
+    transform: translateY(-2px);
+}
+
+.navbar-toggler {
+    font-size: 1.5em;
+    color: var(--cin-white);
+    border-color: rgba(255, 202, 40, .4);
+    transition: all .3s;
+}
+
+.navbar-toggler:hover {
+    border-color: var(--cin-gold);
+    transform: rotate(90deg);
+}
+
+/* =============================================
+   FORMULÁRIO DE BUSCA / NEWSLETTER
+   ============================================= */
+#navbar-items {
+    justify-content: space-between;
+}
+
+@media(min-width: 768px) {
+    #navbar-items {
+        display: flex;
+        min-width: 80%;
+    }
+}
+
+#search-form,
+#news-form {
+    width: 100%;
+    margin: 2em 0;
+    border: 1.5px solid rgba(255, 202, 40, .4);
+    border-radius: 30px;
+    padding: 5px 15px;
+    background: rgba(255, 255, 255, .06);
+    backdrop-filter: blur(6px);
+    transition: all .3s;
+}
+
+#search-form:focus-within,
+#news-form:focus-within {
+    border-color: var(--cin-gold);
+    box-shadow: 0 0 18px rgba(255, 202, 40, .3);
+    transform: scale(1.02);
+}
+
+@media(min-width: 768px) {
+
+    #search-form,
+    #news-form {
+        width: 50%;
+        margin: 0;
+    }
+}
+
+#search-form input,
+#news-form input {
+    background-color: transparent;
+    border: none;
+    color: var(--cin-white);
+}
+
+#search-form input:focus,
+#news-form input:focus {
+    box-shadow: none;
+}
+
+#search-form input::placeholder,
+#news-form input::placeholder {
+    color: rgba(192, 200, 216, .6);
+}
+
+/* =============================================
+   BANNERS / CAROUSEL
+   ============================================= */
+#banners-container {
+    padding: 0;
+}
+
+.carousel-caption {
+    bottom: 5em;
+    padding: 1.2em 1.8em;
+    left: 12%;
+    right: 12%;
+    background: rgba(6, 13, 26, .75);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 202, 40, .5);
+    backdrop-filter: blur(12px);
+    animation: fadeInUp 1s ease-out;
+}
+
+.carousel-caption h5 {
+    font-size: 1.8em;
+    font-family: 'Cinzel', serif;
+    background: linear-gradient(135deg, var(--cin-gold), var(--cin-dress-lt));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: none;
+}
+
+.carousel-caption p {
+    color: var(--cin-silver);
+}
+
+@media(min-width: 768px) {
+    #slider .carousel-item,
+    #slider img {
+        height: 600px;
+        object-fit: cover;
+    }
+
+    .carousel-caption {
+        left: 23%;
+        right: 23%;
+    }
+
+    .carousel-caption h5 {
+        font-size: 4em;
+    }
+}
+
+/* Botões do carrossel */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+    transition: all .3s;
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(4px);
+}
+
+/* Mini banners */
+#mini-banners {
+    margin-top: -3em;
+    z-index: 10;
+}
+
+#mini-banners .col-12 {
+    z-index: 1;
+    height: 300px;
+    padding: 1.5em;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 202, 40, .15);
+    transition: all .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+/* Efeito de brilho ao passar o mouse nos mini banners */
+#mini-banners .col-12::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 202, 40, 0.2), transparent);
+    transition: left 0.6s;
+    pointer-events: none;
+}
+
+#mini-banners .col-12:hover::before {
+    left: 100%;
+}
+
+#mini-banners .col-12:hover {
+    box-shadow: 0 8px 32px rgba(255, 202, 40, .3);
+    transform: translateY(-3px);
+}
+
+@media(min-width: 768px) {
+    #mini-banners .col-12 {
+        max-width: 30%;
+    }
+
+    #mini-banners .col-12 h2 {
+        font-size: 2.2em;
+    }
+}
+
+#mini-banners .col-12 h2 {
+    text-transform: uppercase;
+    max-width: 50px;
+    font-size: 1.3em;
+    font-weight: 700;
+    line-height: 1em;
+    font-family: 'Cinzel', serif;
+    color: var(--cin-white);
+}
+
+#mini-banners .col-12 img {
+    height: 220px;
+    position: absolute;
+    right: 1rem;
+    bottom: 1rem;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5));
+    transition: all .3s;
+}
+
+#mini-banners .col-12:hover img {
+    transform: scale(1.05) rotate(3deg);
+    filter: drop-shadow(0 8px 20px rgba(0, 0, 0, .7));
+}
+
+#mini-banners .col-12 a {
+    font-weight: 700;
+    color: var(--cin-gold);
+    font-size: .8rem;
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all .3s;
+    position: relative;
+    z-index: 2;
+}
+
+#mini-banners .col-12 a:hover {
+    color: var(--cin-white);
+    text-shadow: 0 0 10px var(--cin-gold);
+    transform: translateX(5px);
+}
+
+#mini-banners #mini-banner-1 a:hover {
+    color: var(--cin-dress-lt);
+}
+
+#mini-banners #mini-banner-3 a {
+    color: var(--disney-blue);
+}
+
+#mini-banners #mini-banner-3 a:hover {
+    color: var(--cin-gold-deep);
+}
+
+/* =============================================
+   BEST SELLERS
+   ============================================= */
+#best-sellers {
+    padding: 4em 0;
+}
+
+#best-sellers .row {
+    margin: 0;
+}
+
+#best-sellers .col-md-3 {
+    padding: 0;
+}
+
+/* Preços */
+.original-price {
+    font-size: 18px;
+    color: rgba(192, 200, 216, .5);
+    text-decoration: line-through;
+    margin-right: 10px;
+}
+
+.discount-price {
+    font-size: 24px;
+    color: var(--cin-gold);
+    text-shadow: 0 0 10px rgba(255, 202, 40, .45);
+    font-weight: 900;
+}
+
+/* Cards */
+.card {
+    text-align: center;
+    border-radius: 16px;
+    border: 1px solid rgba(91, 155, 213, .2);
+    background: linear-gradient(135deg, var(--disney-deep), #0A1528);
+    transition: all .4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+    position: relative;
+}
+
+/* Efeito de brilho nas bordas do card */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 16px;
+    padding: 2px;
+    background: linear-gradient(135deg, transparent, var(--cin-gold), transparent);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, .6),
+        0 0 0 1px rgba(255, 202, 40, .4);
+    border-color: rgba(255, 202, 40, .4);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.card img {
+    width: 140px;
+    margin: 2em auto;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .5));
+    transition: all .3s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+    filter: drop-shadow(0 8px 20px rgba(255, 202, 40, .3));
+}
+
+.card .card-category {
+    font-size: .8rem;
+    color: var(--cin-dress-lt) !important;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.card .card-title {
+    color: var(--cin-white) !important;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+}
+
+.card .card-text {
+    margin: 2em 0;
+    font-weight: bold;
+}
+
+/* Botões */
+.btn {
+    background-color: transparent;
+    border: 2px solid var(--cin-gold);
+    color: var(--cin-gold);
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-size: .75rem;
+    transition: all .3s;
+    padding: .45em 1.4em;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efeito de onda nos botões */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 202, 40, 0.3), transparent);
+    transform: translate(-50%, -50%);
+    transition: width .6s, height .6s;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:hover {
+    background: linear-gradient(135deg, var(--cin-gold), var(--cin-gold-deep));
+    border-color: transparent;
+    color: var(--disney-navy);
+    box-shadow: 0 0 25px rgba(255, 202, 40, .6);
+    transform: scale(1.05);
+}
+
+/* =============================================
+   BANNER DESTAQUE
+   ============================================= */
+#bottom-banner {
+    background: linear-gradient(135deg,
+            #060D1A 0%,
+            var(--disney-blue) 40%,
+            #04236B 100%);
+    border-top: 2px solid rgba(255, 202, 40, .3);
+    border-bottom: 2px solid rgba(255, 202, 40, .3);
+    padding: 6em;
+    margin-bottom: 4em;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#bottom-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 65% 50%, rgba(91, 155, 213, .15) 0%, transparent 65%);
+    pointer-events: none;
+}
+
+/* Efeito de brilho animado no banner */
+#bottom-banner::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 202, 40, 0.05), transparent 70%);
+    animation: floatParticles 20s linear infinite;
+    pointer-events: none;
+}
+
+#bottom-banner .offer-subtitle {
+    color: var(--cin-pumpkin);
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 1rem;
+}
+
+#bottom-banner h2 {
+    text-transform: uppercase;
+    font-weight: 900;
+    font-family: 'Cinzel', serif;
+    background: linear-gradient(135deg, var(--cin-white), var(--cin-dress-lt));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+#bottom-banner p.secondary-color {
+    color: var(--cin-silver) !important;
+}
+
+#bottom-banner .btn {
+    margin: 2em;
+    font-weight: 700;
+    padding: 1em 2.5em;
+    font-size: .9rem;
+}
+
+#bottom-banner img {
+    max-width: 175px;
+    filter: drop-shadow(0 0 24px rgba(91, 155, 213, .55));
+    animation: float 3s ease-in-out infinite;
+}
+
+@media(min-width: 768px) {
+    #bottom-banner h2 {
+        font-size: 5em;
+    }
+}
+
+/* =============================================
+   NOVIDADES
+   ============================================= */
+#new-products {
+    margin-bottom: 5rem;
+}
+
+#new-products-banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2em;
+    background: linear-gradient(160deg, var(--disney-blue), #031A50);
+    border-right: 2px solid rgba(255, 202, 40, .2);
+    position: relative;
+    overflow: hidden;
+}
+
+#new-products-banner::before {
+    content: '⭐';
+    position: absolute;
+    font-size: 60px;
+    opacity: 0.1;
+    animation: sparkle 3s ease-in-out infinite;
+    top: 20%;
+    left: 10%;
+}
+
+#new-products-banner::after {
+    content: '✨';
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.1;
+    animation: sparkle 2.5s ease-in-out infinite 1s;
+    bottom: 20%;
+    right: 10%;
+}
+
+#new-products-banner p:first-child {
+    color: var(--cin-dress-lt);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: .8rem;
+}
+
+#new-products-banner h3 {
+    text-transform: uppercase;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    font-family: 'Cinzel', serif;
+    color: var(--cin-gold);
+    text-shadow: 0 0 16px rgba(255, 202, 40, .45);
+}
+
+#new-products-banner p.primary-color {
+    color: var(--cin-lavender) !important;
+}
+
+#new-products .col-md-4 {
+    padding: 0;
+}
+
+#new-products .card img {
+    height: 150px;
+    width: 90px;
+    margin: 2em auto;
+}
+
+/* =============================================
+   GALLERY
+   ============================================= */
+#gallery .image-container {
+    background-size: cover;
+    background-position: center;
+    height: 225px;
+    cursor: pointer;
+    transition: all .4s;
+    border: 3px solid var(--disney-navy);
+    position: relative;
+    overflow: hidden;
+}
+
+#gallery .image-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 202, 40, 0), rgba(91, 155, 213, 0));
+    transition: all .4s;
+    z-index: 1;
+}
+
+#gallery .image-container::after {
+    content: '⭐';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3em;
+    color: var(--cin-gold);
+    opacity: 0;
+    transition: all .4s;
+    background: rgba(10, 22, 40, .6);
+    text-shadow: 0 0 24px var(--cin-gold);
+    backdrop-filter: blur(4px);
+    z-index: 2;
+}
+
+#gallery .image-container:hover {
+    border-color: var(--cin-gold);
+    transform: scale(1.02);
+}
+
+#gallery .image-container:hover::before {
+    background: linear-gradient(135deg, rgba(255, 202, 40, 0.3), rgba(91, 155, 213, 0.3));
+}
+
+#gallery .image-container:hover::after {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+#insta1 {
+    background-image: url('../img/quadrado_violino_sininho.png');
+}
+
+#insta2 {
+    background-image: url('../img/quadrado_bateria_alice.png');
+}
+
+#insta3 {
+    background-image: url('../img/quadrado_guitarra_buzz.png');
+}
+
+#insta4 {
+    background-image: url('../img/quadrado_violoncelo_piratas.png');
+}
+
+#insta5 {
+    background-image: url('../img/quadrado_bateria_stitch.png');
+}
+
+#insta6 {
+    background-image: url('../img/quadrado_violoncelo_malevola.png');
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+#footer {
+    background: linear-gradient(180deg, var(--disney-blue) 0%, #060D1A 100%);
+    position: relative;
+}
+
+#footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cin-gold), transparent);
+}
+
+#footer-links-container {
+    border-bottom: 1px solid rgba(255, 202, 40, .2);
+}
+
+#footer .footer-column {
+    padding: 2em;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+@media(min-width: 795px) {
+    #footer .footer-column {
+        padding: 5em 2em;
+    }
+}
+
+#footer-links-container h3 {
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    color: var(--cin-gold);
+    font-size: 1rem;
+    letter-spacing: 2.5px;
+    position: relative;
+    padding-bottom: .6em;
+}
+
+#footer-links-container h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cin-dress), var(--cin-gold));
+    border-radius: 2px;
+    transition: width .3s;
+}
+
+#footer-links-container h3:hover::after {
+    width: 80px;
+}
+
+#footer-links-container li {
+    font-size: .8em;
+    text-align: center;
+}
+
+#footer-links-container li a {
+    text-decoration: none;
+    color: var(--cin-silver);
+    transition: all .3s;
+    display: inline-block;
+}
+
+#footer-links-container li a:hover {
+    color: var(--cin-gold);
+    text-shadow: 0 0 8px rgba(255, 202, 40, .4);
+    transform: translateX(5px);
+}
+
+#footer-center {
+    border-left: 1px solid rgba(255, 202, 40, .18);
+    border-right: 1px solid rgba(255, 202, 40, .18);
+}
+
+#footer-center h3 {
+    font-weight: 900;
+    font-size: 1.2rem !important;
+}
+
+#footer-center .store-phone {
+    color: var(--cin-gold);
+    font-weight: bold;
+    font-size: 2rem;
+    margin-top: -15px;
+    text-shadow: 0 0 12px rgba(255, 202, 40, .45);
+    transition: all .3s;
+}
+
+#footer-center .store-phone:hover {
+    text-shadow: 0 0 20px rgba(255, 202, 40, .7);
+    transform: scale(1.02);
+}
+
+/* =============================================
+   NEWSLETTER
+   ============================================= */
+#newsletter-container {
+    background: linear-gradient(90deg, #060D1A, var(--disney-blue), #060D1A);
+    border-bottom: 1px solid rgba(255, 202, 40, .2);
+    text-align: center;
+    padding: 20px;
+}
+
+#news-form {
+    max-width: 600px;
+    margin: 15px auto;
+}
+
+#news-form i {
+    font-size: 1.5em;
+    color: var(--cin-gold);
+    transition: all .3s;
+}
+
+#news-form i:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+#news-form .btn {
+    color: var(--cin-white);
+}
+
+/* Redes sociais */
+#social-container {
+    margin: 20px auto;
+}
+
+#social-container i {
+    font-size: 1.5em;
+    margin: 10px;
+    cursor: pointer;
+    color: var(--cin-silver);
+    transition: all .3s;
+    display: inline-block;
+}
+
+#social-container i:hover {
+    color: var(--cin-gold);
+    text-shadow: 0 0 12px rgba(255, 202, 40, .6);
+    transform: scale(1.3) translateY(-3px);
+}
+
+/* =============================================
+   COPYRIGHT
+   ============================================= */
+#copy-container {
+    text-align: center;
+    padding: 30px;
+}
+
+#copy-container p {
+    color: rgba(192, 200, 216, .5);
+    font-size: .85rem;
+}
+
+#copy-container .primary-color {
+    color: var(--cin-gold) !important;
+    -webkit-text-fill-color: var(--cin-gold);
+    transition: all .3s;
+}
+
+#copy-container .primary-color:hover {
+    text-shadow: 0 0 10px var(--cin-gold);
+}
+
+/* =============================================
+   SCROLLBAR
+   ============================================= */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--disney-navy);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--cin-gold), var(--cin-dress));
+    border-radius: 4px;
+    transition: all .3s;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--cin-gold-deep), var(--cin-dress-lt));
+}
+
+/* =============================================
+   SELEÇÃO DE TEXTO
+   ============================================= */
+::selection {
+    background: rgba(255, 202, 40, .25);
+    color: var(--cin-white);
+}
+
+::-moz-selection {
+    background: rgba(255, 202, 40, .25);
+    color: var(--cin-white);
+}
+
+/* =============================================
+   BOTÃO VOLTAR AO TOPO (adicional mágico)
+   ============================================= */
+/* Você pode adicionar este botão no HTML se quiser */
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cin-gold), var(--cin-gold-deep));
+    border: none;
+    color: var(--disney-navy);
+    font-size: 24px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    transition: all .3s;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.back-to-top:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--cin-gold);
+}
